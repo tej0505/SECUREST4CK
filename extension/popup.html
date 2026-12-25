@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SECURE ST4CK</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+  <header>
+    <div class="logo-area">
+      <div class="logo-icon">
+        <img src="icons/icon48.png" alt="SECURE ST4CK">
+      </div>
+      <div>
+        <h1>SECURE ST4CK</h1><span>Security &amp; OSINT Toolkit</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-tabs">
+    <button class="tab-btn active" data-tab="tab-website">Scanner</button>
+    <button class="tab-btn" data-tab="tab-image">AI Vision</button>
+    <button class="tab-btn" data-tab="tab-dorking">Audit Dorks</button>
+    <button class="tab-btn" data-tab="tab-reports">Saved Reports</button>
+  </nav>
+
+  <main>
+    <section id="tab-website" class="tab-content active">
+      <div class="card">
+        <label class="section-label">Target Website</label>
+        <div class="site-input">
+          <input id="targetInput" type="text" placeholder="Current website">
+          <button id="clearTargetBtn" class="icon-btn" title="Clear">×</button>
+        </div>
+        <p id="pageTitle" class="caption"></p>
+        <button id="scanBtn" class="btn-primary full">Scan</button>
+      </div>
+      <div id="scanStatus" class="card hidden"></div>
+      <div id="scanResults"></div>
+    </section>
+
+    <section id="tab-image" class="tab-content">
+      <div class="card">
+        <label class="section-label">Image Detection</label>
+        <p class="caption">Right-click an image on a page to send it here, or upload an image below.</p>
+        <p class="vision-disclaimer">
+          <strong>*</strong> AI image detection is an estimate and may not always be accurate.
+        </p>
+        <label class="btn-secondary file-label">Upload Image
+          <input id="imageFileInput" type="file" accept="image/*" hidden>
+        </label>
+        <div class="search-input-group">
+          <input id="imageUrlInput" type="url" placeholder="Paste image URL">
+          <button id="analyzeUrlBtn" class="btn-primary">Analyze</button>
+        </div>
+      </div>
+      <div id="imageStatus" class="card hidden"></div>
+      <div id="imageResults"></div>
+    </section>
+
+    <section id="tab-dorking" class="tab-content">
+      <div class="card">
+        <label class="section-label">Gemini Audit Dork Generator</label>
+        <p class="caption">Enter the keyword, asset, technology, or project term you want to audit.</p>
+        <input id="dorkKeyword" type="text" placeholder="Keyword / asset / technology">
+        <input id="dorkDomain" type="text" placeholder="Target domain (optional)">
+        <div class="action-row top-gap">
+          <button id="generateDorkBtn" class="btn-primary">Generate with Gemini</button>
+          <button id="clearDorkBtn" class="btn-secondary">Clear</button>
+        </div>
+      </div>
+      <div id="dorkList"></div>
+    </section>
+
+    <section id="tab-reports" class="tab-content">
+      <div class="card section-head">
+        <div><label class="section-label">Saved Reports</label>
+          <p class="caption">Stored locally in this browser.</p>
+        </div>
+        <button id="clearReportsBtn" class="btn-secondary">Clear All</button>
+      </div>
+      <div id="savedReportsList"></div>
+    </section>
+  </main>
+  <script src="popup.js"></script>
+</body>
+
+</html>

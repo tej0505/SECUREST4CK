@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SECURE ST4CK</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <div class="logo-area">
+    <div class="logo-icon">S</div>
+    <div><h1>SECURE ST4CK</h1><span>Security &amp; OSINT Toolkit · Flask</span></div>
+  </div>
+</header>
+
+<nav class="nav-tabs">
+  <button class="tab-btn active" data-tab="tab-website">Scanner</button>
+  <button class="tab-btn" data-tab="tab-image">AI Vision</button>
+  <button class="tab-btn" data-tab="tab-dorking">Audit Dorks</button>
+  <button class="tab-btn" data-tab="tab-reports">Saved Reports</button>
+</nav>
+
+<main>
+<section id="tab-website" class="tab-content active">
+  <div class="card">
+    <label class="section-label">Target Website</label>
+    <div class="search-input-group">
+      <input id="targetInput" type="text" placeholder="Website name or URL">
+      <button id="scanBtn" class="btn-primary">Scan</button>
+    </div>
+    <p class="caption">Enter the site you want to inspect.</p>
+  </div>
+  <div id="scanStatus" class="card hidden"></div>
+  <div id="scanResults"></div>
+</section>
+
+<section id="tab-image" class="tab-content">
+  <div class="card">
+    <label class="section-label">Image Detection</label>
+    <p class="caption">Upload an image or paste an image URL for visual analysis.</p>
+    <div class="action-grid">
+      <label class="btn-secondary file-label">Upload Image
+        <input id="imageFileInput" type="file" accept="image/*" hidden>
+      </label>
+    </div>
+    <div class="search-input-group" style="margin-top:10px">
+      <input id="imageUrlInput" type="url" placeholder="Paste image URL">
+      <button id="analyzeUrlBtn" class="btn-primary">Analyze</button>
+    </div>
+  </div>
+  <div id="imageStatus" class="card hidden"></div>
+  <div id="imageResults"></div>
+</section>
+
+<section id="tab-dorking" class="tab-content">
+  <div class="card">
+    <label class="section-label">Gemini Audit Dork Generator</label>
+    <p class="caption">Enter the keyword, asset, technology, or project term you want to audit.</p>
+    <div class="dork-filter">
+      <input id="dorkKeyword" type="text" placeholder="Keyword / asset / technology">
+      <input id="dorkDomain" type="text" placeholder="Target domain (optional)">
+    </div>
+    <div class="search-input-group" style="margin-top:8px">
+      <button id="generateDorkBtn" class="btn-primary">Generate with Gemini</button>
+      <button id="clearDorkBtn" class="btn-secondary">Clear</button>
+    </div>
+  </div>
+  <div id="dorkList"></div>
+</section>
+
+<section id="tab-reports" class="tab-content">
+  <div class="card">
+    <div class="section-head">
+      <div>
+        <label class="section-label">Saved Reports</label>
+        <p class="caption">Reports saved in this browser.</p>
+      </div>
+      <button id="clearReportsBtn" class="btn-secondary">Clear All</button>
+    </div>
+  </div>
+  <div id="savedReportsList"></div>
+</section>
+</main>
+
+<footer>OSINT &amp; Defense · Local Flask workspace</footer>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
